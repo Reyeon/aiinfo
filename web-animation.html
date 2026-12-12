@@ -10,7 +10,9 @@ main{display:grid;grid-template-columns:206px 1fr;gap:42px;padding:36px 0 80px}a
 @media(max-width:960px){main{display:block;padding-top:20px}aside h3{display:none}#cats{display:flex;overflow-x:auto;gap:4px;margin-bottom:16px;scrollbar-width:thin}#cats button{white-space:nowrap;width:auto;padding:10px;gap:6px}.hero>.wrap{padding:36px 0}.land{right:-13%}.search{width:55%}}
 @media(max-width:775px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero p{font-size:14px;max-width:56%;word-break:keep-all}.land{width:85%;right:-22%}nav{gap:14px}.brand{font-size:21px}.brand svg{width:30px}.tools .row{gap:10px}}
 @media(max-width:540px){header .wrap{height:61px}nav{font-size:13px}nav button{gap:4px}nav svg{display:none}.brand{font-size:18px;gap:4px}.hero>.wrap{padding:28px 0 24px}.hero p{max-width:75%;margin:10px 0 50px}.land{width:113%;right:-24%;height:77%}.search{width:100%;height:46px;font-size:14px}kbd{display:none}h1{font-size:32px}h2{font-size:19px}h2 small{font-size:13px;margin-left:4px}#grid{grid-template-columns:1fr}.meta{padding:16px}.meta p{min-height:auto}.tools .row,select{font-size:13px}.tools{margin-bottom:12px}select{padding:7px}.switch{width:31px}.stage{height:184px}dialog{padding:17px}}
-article,.meta{display:flex;flex-direction:column}.meta{flex:1}.actions{margin-top:auto}aside{align-self:start}@media(min-width:961px){aside{position:sticky;top:10px;max-height:98vh;overflow:auto}}@media(max-width:390px){.tools .row{gap:6px}h2{font-size:16px}.tools h2 small{font-size:12px}.search{padding:0 10px;gap:6px}.search input{font-size:12px}nav{gap:8px}}.stage{flex-shrink:0}.caption{align-self:flex-start}</style>
+article,.meta{display:flex;flex-direction:column}.meta{flex:1}.actions{margin-top:auto}aside{align-self:start}@media(min-width:961px){aside{position:sticky;top:10px;max-height:98vh;overflow:auto}}@media(max-width:390px){.tools .row{gap:6px}h2{font-size:16px}.tools h2 small{font-size:12px}.search{padding:0 10px;gap:6px}.search input{font-size:12px}nav{gap:8px}}.stage{flex-shrink:0}.caption{align-self:flex-start}
+.web-motion-footer{border-top:1px solid #dfe7dd;padding:14px 0 23px;color:#5d6d62;font-size:11px;line-height:1.65;letter-spacing:normal}.web-motion-footer .footer-credits{display:flex;flex-wrap:wrap;gap:4px 16px}.web-motion-footer strong{color:#172f22}.web-motion-footer a{color:inherit;text-underline-offset:3px}.web-motion-footer a:hover{color:#2e7d32}
+</style>
 <meta name="description" content="100가지 웹 애니메이션을 미리 보고 AI 구현 프롬프트를 복사하세요.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./motion-nav.css">
@@ -42,6 +44,13 @@ article,.meta{display:flex;flex-direction:column}.meta{flex:1}.actions{margin-to
 <path fill="#144d32" d="M777 300Q880 233 1050 211V300"/><rect width="1050" height="300" filter="url(#grain)" opacity=".085" style="mix-blend-mode:multiply"/></g></svg>
 <div class="wrap"><h1>웹 애니메이션 도감</h1><p>상황에 맞는 모션을 미리 보고, AI 구현 프롬프트를 복사하세요.</p><label class="search"><input id="q" type="search" aria-label="애니메이션 검색" placeholder="효과 이름이나 상황 검색 (예: 플립인, 메뉴, 로딩)"><kbd>/</kbd></label></div></div>
 <main class="wrap"><aside><h3>상황별 카테고리</h3><div id="cats"></div></aside><section><div class="tools"><h2 id="title"></h2><div class="row"><button id="auto">자동 재생 <i class="switch"></i></button><select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1× 속도</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div><div id="grid"></div><div id="empty" hidden>해당하는 효과가 없어요.<br><button class="outline" onclick="home.click()">전체 목록으로 돌아가기</button></div></section></main>
+<footer class="web-motion-footer wrap">
+  <p class="footer-credits" lang="en">
+    <strong>Created by <a href="https://reyeon.notion.site/RY-Visual-Art-Storytelling-13e2c6dbbdb0801397d3c41601ab3ee5" target="_blank" rel="noopener noreferrer">Reyeon</a></strong>
+    <span>Built with HTML5, CSS &amp; JavaScript</span>
+    <span>Development assisted by Codex 6.1 Sol</span>
+  </p>
+</footer>
 <dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
 <script>
 const $=s=>document.querySelector(s),home=$('#home'),modal=$('#modal'),q=$('#q'),grid=$('#grid'),speed=$('#speed'),autoBtn=$('#auto'),saved=$('#saved');
