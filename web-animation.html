@@ -1,0 +1,224 @@
+<!doctype html><html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Motion — 웹 애니메이션 도감 100</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f22;background:#fff;font:15px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em}button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover,a{color:#2e7d32}svg{flex:none;vertical-align:middle}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #7cb342}h1,h2,h3,p{margin:0}.wrap{max-width:1264px;width:91%;margin:auto}.row,header .wrap,.tools,.caption,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:74px}.brand{font:bold 25px Arial;letter-spacing:-1.3px;color:#174d2c}.brand svg{width:39px;height:39px}nav{display:flex;gap:30px;font-size:14px;font-weight:600}nav span{background:#e9f4e5;color:#2e7d32;border-radius:20px;padding:2px 7px;font: bold 12px Arial}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#f2f8ed,#eef7df 60%,#e0f1db)}.hero>.wrap{position:relative;padding:48px 0 49px}.land{position:absolute;right:0;bottom:0;height:100%;width:77%}h1{font-size:clamp(36px,3.45vw,54px);letter-spacing:-.072em;font-weight:800;color:#143f26}.hero p{margin:13px 0 26px;color:#49614c;font-size:16px;line-height:1.6}.search{display:flex;align-items:center;gap:12px;background:white;border:1px solid #d7e4d0;border-radius:13px;height:54px;max-width:485px;padding:0 18px;box-shadow:0 5px 16px #264f2010;color:#52705b}.search:focus-within{outline:2px solid #7cb342}.search input{border:none;outline:none;width:100%;color:#203925}.search input::placeholder{color:#849086}kbd{border:1px solid #dce5da;border-radius:5px;padding:2px 7px;color:#819181}
+main{display:grid;grid-template-columns:206px 1fr;gap:42px;padding:36px 0 80px}aside h3{font-size:15px;padding:11px 12px 19px}#cats button{justify-content:start;width:100%;padding:13px;border-radius:10px;margin-bottom:4px;color:#45564a;gap:12px;font-weight:500}#cats button:hover{background:#f4f8f2}#cats .active{background:#e9f5e6;color:#256b2e;font-weight:700}#cats small{margin-left:auto;font:13px Arial;color:#76867a}section{min-width:0}.tools{height:42px;margin-bottom:19px}h2{font-size:23px;letter-spacing:-.055em}h2 small{font: bold 16px Arial;color:#2e7d32;margin-left:8px}.tools .row{gap:18px;font-size:14px}select,.outline{border:1px solid #dbe4db;border-radius:9px;padding:8px 11px;background:white;font-size:14px}.switch{width:35px;height:20px;border-radius:16px;background:#aab7aa;padding:3px}.switch:after{content:'';display:block;width:14px;height:14px;border-radius:100%;background:white}button[aria-pressed=true] .switch{background:#2e7d32}button[aria-pressed=true] .switch:after{margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px}article{border-radius:17px;border:1px solid #dfe7dd;overflow:hidden;box-shadow:0 3px 8px #172f2205}article:hover{border-color:#b4d0ac;box-shadow:0 5px 16px #183d1a0d}.stage{position:relative;background-color:var(--bg,#eef6e9);background-image:radial-gradient(#2c643513 .85px,transparent 1px);background-size:15px 15px;height:174px;overflow:hidden;display:grid;place-items:center;isolation:isolate}.stage>button:first-child{position:absolute;inset:0;width:100%;height:100%}.scene{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none;perspective:600px}.pin,.redo{position:absolute;width:32px;height:32px;border:1px solid #2338170d;border-radius:50%;background:#ffffffcf;right:12px;top:12px;color:#526657}.pin[aria-pressed=true]{color:#2e7d32}.pin[aria-pressed=true] svg{fill:currentColor}.redo{top:auto;bottom:12px}.tag{font-size:12px;position:absolute;left:13px;top:14px;color:#366841;padding:5px 9px;border-radius:7px;background:#ffffffc9;pointer-events:none;font-weight:600}.meta{padding:18px}.caption{justify-content:start;flex-wrap:wrap;gap:7px}.caption b{font-size:19px;letter-spacing:-.05em}.caption span{font:13px Arial;color:#768479}.meta p{font-size:14px;color:#5d6d62;line-height:1.55;margin:8px 0 15px;min-height:43px;word-break:keep-all}.copy{background:#2e7d32;border:1px solid #2e7d32;color:white;border-radius:9px;flex:1;height:40px;font-size:14px;font-weight:600}.copy:hover{background:#226528;color:white}.actions .outline{height:40px;width:42px}.outline:hover{background:#f4f9f1}dialog{width:min(540px,94vw);padding:24px;border:0;border-radius:20px;color:inherit;max-height:92dvh}dialog::backdrop{background:#11281dd0}dialog .stage{border-radius:13px;margin:16px 0;height:210px}dialog p,dialog li{font-size:14px;line-height:1.7;color:#546858;margin:10px 0}textarea{width:100%;height:145px;margin:10px 0;padding:13px;background:#f7faf6;border-radius:10px;border:1px solid #dae7d7;line-height:1.6;font-size:14px}dialog a{font-size:14px;display:inline-block;margin:4px 8px 4px 0}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#123a24;color:white;border-radius:12px;padding:14px 22px;white-space:nowrap;z-index:10}#empty{text-align:center;padding:60px 10px;color:#647666}#empty button{margin:18px auto}
+.tile,.cta,.panel,.slab{display:grid;place-items:center;background:linear-gradient(140deg,#7cb342,#2e7d32);color:white;border-radius:17px;width:76px;height:76px;box-shadow:0 9px 14px -7px #19582166}.cta{width:122px;height:43px;border-radius:24px;font-weight:bold;position:relative;overflow:hidden;background:#2e7d32}.panel,.slab{border-radius:10px;width:133px;height:80px;overflow:hidden;background:white;color:#27562c}.slab{position:absolute;width:106px;height:68px;border:2px solid white}.panel{font-size:12px;padding:9px;gap:5px}.line{height:6px;width:95px;background:#d7e7d1;border-radius:5px}.dot{background:#2e7d32;border-radius:50%;height:15px;width:15px}.bar{background:#7cb342;border-radius:6px;width:12px;height:50px}.track{width:138px;height:9px;background:#d6e5d2;overflow:hidden;border-radius:12px}.track i{display:block;height:100%;background:#2e7d32;transform-origin:left}.word{font:bold 30px Arial;color:#236534;letter-spacing:-1px;white-space:nowrap} :where(.scene i:not(.cta,.tile,.panel,.slab)){display:block;font-style:normal}.clip{overflow:hidden}.pic{width:146px;height:90px;border-radius:11px;overflow:hidden;box-shadow:0 6px 14px #193f201c}.absolute{position:absolute}.scene i{font-style:normal}.scene svg{display:block}.scene>.clip>i>svg{flex:1;min-width:0}
+@media(max-width:1100px){main{grid-template-columns:172px 1fr;gap:22px}#grid{gap:14px}.meta{padding:13px}.land{width:70%}}
+@media(max-width:960px){main{display:block;padding-top:20px}aside h3{display:none}#cats{display:flex;overflow-x:auto;gap:4px;margin-bottom:16px;scrollbar-width:thin}#cats button{white-space:nowrap;width:auto;padding:10px;gap:6px}.hero>.wrap{padding:36px 0}.land{right:-13%}.search{width:55%}}
+@media(max-width:775px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero p{font-size:14px;max-width:56%;word-break:keep-all}.land{width:85%;right:-22%}nav{gap:14px}.brand{font-size:21px}.brand svg{width:30px}.tools .row{gap:10px}}
+@media(max-width:540px){header .wrap{height:61px}nav{font-size:13px}nav button{gap:4px}nav svg{display:none}.brand{font-size:18px;gap:4px}.hero>.wrap{padding:28px 0 24px}.hero p{max-width:75%;margin:10px 0 50px}.land{width:113%;right:-24%;height:77%}.search{width:100%;height:46px;font-size:14px}kbd{display:none}h1{font-size:32px}h2{font-size:19px}h2 small{font-size:13px;margin-left:4px}#grid{grid-template-columns:1fr}.meta{padding:16px}.meta p{min-height:auto}.tools .row,select{font-size:13px}.tools{margin-bottom:12px}select{padding:7px}.switch{width:31px}.stage{height:184px}dialog{padding:17px}}
+article,.meta{display:flex;flex-direction:column}.meta{flex:1}.actions{margin-top:auto}aside{align-self:start}@media(min-width:961px){aside{position:sticky;top:10px;max-height:98vh;overflow:auto}}@media(max-width:390px){.tools .row{gap:6px}h2{font-size:16px}.tools h2 small{font-size:12px}.search{padding:0 10px;gap:6px}.search input{font-size:12px}nav{gap:8px}}.stage{flex-shrink:0}.caption{align-self:flex-start}</style>
+<meta name="description" content="100가지 웹 애니메이션을 미리 보고 AI 구현 프롬프트를 복사하세요.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./motion-nav.css">
+</head>
+<body class="web-motion-page">
+<div class="motion-switcher">
+  <nav class="motion-switcher__links" aria-label="사이트 선택">
+    <a class="motion-switcher__link" href="./#studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3z"/></svg>카메라 무브먼트</a>
+    <a class="motion-switcher__link motion-switcher__link--web" href="./web-animation.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-10 4 5 3-5 2zM7 6.5h.01M10 6.5h.01"/></svg>웹 애니메이션</a>
+  </nav>
+</div>
+<noscript>이 미리보기에서는 애니메이션을 실행할 수 없어요. 파일을 컴퓨터에 저장하고 Chrome 또는 Edge에서 열어 주세요.</noscript><header><div class="wrap"><button class="brand" id="home"><svg viewBox="0 0 40 40"><path fill="#7CB342" d="M18 31Q-1 28 3 10Q22 13 18 31"/><path fill="#2e7d32" d="M20 32Q14 8 37 4Q40 28 20 32"/><path d="M18 36Q21 23 31 13" fill="none" stroke="white" stroke-width="2"/></svg>Web Motion</button><nav><button id="saved"></button><button id="guide">이용 가이드</button></nav></div></header>
+<div class="hero"><svg class="land" viewBox="0 0 1050 300" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".43" stop-color="white"/></linearGradient><mask id="mask"><rect width="1050" height="300" fill="url(#fade)"/></mask>
+<linearGradient id="hill" x2=".8" y2=".4"><stop stop-color="#a7cc5e"/><stop offset="1" stop-color="#569847"/></linearGradient>
+<g id="tree"><path fill="#215c37" d="M0 0L-12 -2 -5 -11 -10 -10 -4 -22 -8 -20 0 -43 8 -20 4 -22 10 -10 5 -11 12 -2Z"/><path d="M0 -7V4" stroke="#215c37" stroke-width="3"/></g>
+<g id="wind" fill="white"><path d="M-1 0L-4 142H4L1 0"/><g id="blades"><path id="blade" d="M0 0Q-7 -20 0 -64Q4 -60 3 -17Z"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/><circle r="5"/></g></g>
+<filter id="grain"><feTurbulence baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<g mask="url(#mask)"><circle cx="596" cy="122" r="74" fill="#fffde4"/><path fill="#fff" opacity=".72" d="M310 102q13 -12 32 -10q26 -33 55 -5q22 -5 37 15M815 53q22 -17 33 -11q25 -35 56 0q23 -2 36 11"/>
+<path fill="#c7e2b0" d="M0 234Q208 205 355 141T593 158Q690 125 764 136Q925 116 1050 53V300H0"/>
+<path fill="#a3ce91" d="M0 257Q274 122 474 174T824 141Q946 110 1050 124V300H0"/>
+<g stroke="#326843" fill="none" stroke-width="2" stroke-linecap="round"><path d="M433 64q10 -1 14 7q4 -10 14 -11M470 85q7 -1 11 5q3 -7 11 -8M494 43q5 0 8 4q3 -6 9 -6"/></g>
+<use href="#wind" transform="translate(756 85)"/><use href="#wind" transform="translate(880 102) scale(.68) rotate(0)"/><use href="#wind" transform="translate(663 145) scale(.47)"/>
+<path fill="url(#hill)" d="M180 300Q390 232 540 203C705 173 792 220 1050 107V300"/>
+<path fill="#c6de76" d="M0 260Q258 151 489 216T925 300H0"/>
+<path fill="#87b94f" d="M0 278Q265 199 461 248T773 300H0"/>
+<path fill="#408646" d="M451 300Q621 220 772 213T1050 150V300"/>
+<g id="woods"></g><path fill="#245f39" d="M621 300Q744 249 855 236T1050 179V300"/>
+<path fill="#144d32" d="M777 300Q880 233 1050 211V300"/><rect width="1050" height="300" filter="url(#grain)" opacity=".085" style="mix-blend-mode:multiply"/></g></svg>
+<div class="wrap"><h1>웹 애니메이션 도감</h1><p>상황에 맞는 모션을 미리 보고, AI 구현 프롬프트를 복사하세요.</p><label class="search"><input id="q" type="search" aria-label="애니메이션 검색" placeholder="효과 이름이나 상황 검색 (예: 플립인, 메뉴, 로딩)"><kbd>/</kbd></label></div></div>
+<main class="wrap"><aside><h3>상황별 카테고리</h3><div id="cats"></div></aside><section><div class="tools"><h2 id="title"></h2><div class="row"><button id="auto">자동 재생 <i class="switch"></i></button><select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1× 속도</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div><div id="grid"></div><div id="empty" hidden>해당하는 효과가 없어요.<br><button class="outline" onclick="home.click()">전체 목록으로 돌아가기</button></div></section></main>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),home=$('#home'),modal=$('#modal'),q=$('#q'),grid=$('#grid'),speed=$('#speed'),autoBtn=$('#auto'),saved=$('#saved');
+for(let i=0;i<59;i++){let x=652+i*7.2;$('#woods').innerHTML+='<use href="#tree" transform="translate('+x+' '+(274-(x-652)*.205+9*Math.sin(i*.23))+') scale('+(.3+(i/58)**2*1.65*(1+.36*Math.sin(i*51)))+')"/>'}
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M12 3Q12 12 3 12Q12 12 12 21Q12 12 21 12Q12 12 12 3M4 2v4M2 4h4','M3 6h18M3 12h18M3 18h18','M21 12a9 9 0 1 1-9-9','M12 6v4M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0z','M4 3l16 8-7 2-2 7zM14 14l6 6','M4 4h16v16H4zM4 16l6-6 5 5 2-2 3 3M16 8h.1','M4 8V4h16v4M12 4v16M9 20h6','M3 7h17l-4-4M21 17H4l4 4','M3 4h18v16H3zM7 9h10M7 14h5','M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zM10 20h4','M4 20V9M12 20V4M20 20v-7','M6 3h12v18l-6-4-6 4z','M3 10a9 9 0 1 1 2 8M3 4v6h6','M9 9h12v12H9zM15 6V3H3v12h3','M5 10V5h5M14 5h5v5M5 14v5h5M14 19h5v-5','M5 5l14 14M19 5L5 19','M20 20l-5-5M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0','M12 3a9 9 0 1 0 .01 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01'];
+const icon=(n,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+$('.search').insertAdjacentHTML('afterbegin',icon(17,22));$('#guide').insertAdjacentHTML('afterbegin',icon(18));
+const cats=['전체 보기','등장·퇴장','메뉴·탐색','로딩·진행','스크롤','버튼·호버','카드·이미지','텍스트','화면 전환','입력·폼','알림·피드백','데이터·차트'];
+const refs=[
+['Animate.css','https://animate.style/'],['Motion · Stagger','https://motion.dev/docs/stagger'],['Stacking Cards','https://animorio.com/en/animations/stacking-cards/'],['Bootstrap · Offcanvas','https://getbootstrap.com/docs/5.3/components/offcanvas/'],['W3C · UI 패턴','https://www.w3.org/WAI/ARIA/apg/patterns/'],['Loading.io','https://loading.io/css/'],['Motion · Scroll','https://motion.dev/docs/scroll'],['Hover.css','https://ianlunn.github.io/Hover/'],['Swiper','https://swiperjs.com/types/interfaces/types_options.SwiperOptions'],['Motion · SplitText','https://motion.dev/docs/split-text'],['MDN · View Transition','https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API'],['Chart.js','https://www.chartjs.org/docs/latest/configuration/animations.html'],['MDN · Web Animations','https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API'],['MDN · 동작 줄이기','https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion']];
+const D=[],leaf='<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M11 35C-1 7 29 16 39 5Q45 43 11 35ZM6 42L29 20"/></svg>',tile='<i class="tile">'+leaf+'</i>',cta='<i class="cta">시작하기　→</i>',lines='<i class="line"></i>'.repeat(3),panel='<i class="panel">'+lines+'</i>',art=(a=0)=>'<svg width="100%" height="100%" viewBox="0 0 150 95" preserveAspectRatio="none"><rect width="150" height="95" fill="'+['#d9efcf','#fff1c8','#c0e4e2'][a]+'"/><circle cx="'+[105,48,85][a]+'" cy="29" r="15" fill="ivory"/><path d="M0 68Q36 16 83 53T155 40V95H0" fill="'+['#9ccb69','#dca65c','#72b3a2'][a]+'"/><path d="M0 90Q60 33 151 59V95H0" fill="'+['#4e984f','#af7740','#398775'][a]+'"/><path d="M0 61Q48 88 150 79V95H0" fill="#215d39"/></svg>',pic='<i class="pic">'+art()+'</i>',word='<i class="word">Green</i>',many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),el=(c,body='',style='')=>'<i class="'+c+'" style="'+style+'">'+body+'</i>',T=(transform,opacity=1)=>({transform,opacity}),N=T('none'),Y=n=>'translateY('+n+'px)',X=n=>'translateX('+n+'px)',S=n=>'scale('+n+')',A=(target,frames,delay=0,easing='cubic-bezier(.22,.75,.25,1)',duration)=>({target,frames,delay,easing,duration}),B=(...frames)=>[A(0,frames)],F={opacity:0},V={opacity:1},zoom=T(S(.1),0),up=T(Y(36),0),down=T(Y(-36),0);
+function add(c,k,e,d,ms,html,tracks,ref,alias=''){D.push({id:D.length,c,k,e,d,ms,html,tracks,ref:ref??[0,0,4,5,6,7,8,9,10,4,4,11][c],alias})}
+add(1,'플립인','Flip In','Y축으로 90° 회전한 요소가 정면으로 펼쳐져요.',850,tile,B(T('rotateY(90deg)',0),T('rotateY(-14deg)'),N),0,'플립 인 flipInY 뒤집기');
+add(1,'스태거','Stagger','세 요소가 왼쪽부터 140ms 간격으로 솟아올라요.',620,many(3,i=>el('', '', 'height:56px;width:42px;border-radius:10px;background:'+['#2e7d32','#7cb342','#b2d978'][i]+';box-shadow:0 6px 12px #245f3920;position:relative;top:'+(12-i*12)+'px')),[0,1,2].map(i=>A(i,[up,N],140*i)),1,'스태커 스태거드 순차 등장 리스트');
+add(4,'카드 스태킹','Stacking Cards','스크롤할 때 카드가 아래에서 올라와 앞 카드 위에 포개져요.',800,many(3,i=>el('slab',art(2-i),'top:'+(i*10-45)+'px;scale:'+(0.82+i*.09))),[A(1,[T(Y(120),0),N],160),A(2,[T(Y(120),0),N],590)],2,'스태커 스택 쌓기 stacker');
+const spin='<i style="height:52px;width:52px;border-radius:50%;border:5px solid #cee4c5;border-top-color:#2e7d32;border-right-color:#7cb342"></i>';
+add(3,'링 스피너','Ring Spinner','원형 테두리가 일정한 속도로 한 바퀴 돌아요.',940,spin,[A(0,[N,T('rotate(360deg)')],0,'linear')]);
+const burger=el('',many(3,i=>el('','','width:46px;height:4px;background:#286e37;margin:9px;border-radius:5px')));
+add(2,'햄버거 메뉴','Hamburger Morph','가운데 선이 사라지고 위아래 선이 회전해 X로 바뀌어요.',460,burger,[A('i i:first-child',[N,T(Y(13)+' rotate(45deg)')]),A('i i:nth-child(2)',[N,F]),A('i i:last-child',[N,T(Y(-13)+' rotate(-45deg)')])],4,'모바일 메뉴');
+add(5,'리플','Ripple','누른 지점에서 원이 커지며 투명해져요.',740,el('cta','클릭하기'+el('dot absolute','','background:#fff;left:32px')),[A('.dot',[T(S(0),.85),T(S(13),0)])],7,'물결 버튼 클릭');
+for(let [k,e,d,f] of [
+['페이드인','Fade In','투명도가 0에서 100%까지 높아져요.',[F,V]],
+['페이드 업','Fade Up','아래 36px에서 올라오며 선명해져요.',[up,N]],
+['슬라이드인','Slide In','왼쪽 140px 지점에서 제자리로 밀려와요.',[T(X(-140)),N]],
+['줌인','Zoom In','10% 크기에서 원래 크기로 확대돼요.',[zoom,N]],
+['바운스인','Bounce In','작게 등장한 뒤 120%, 90%를 거쳐 안착해요.',[zoom,T(S(1.2)),T(S(.9)),N]],
+['블러인','Blur In','14px 흐림이 사라지며 초점이 맞아요.',[{filter:'blur(14px)',opacity:0},{filter:'blur(0)',opacity:1}]],
+['회전 등장','Rotate In','반 바퀴 회전하며 작아진 요소가 커져요.',[T('rotate(-180deg) scale(.2)',0),N]],
+['가로축 플립인','Flip In X','X축으로 접힌 요소가 살짝 반동을 주며 펴져요.',[T('rotateX(-90deg)',0),T('rotateX(15deg)'),N]],
+['마스크 열기','Wipe In','왼쪽에서 오른쪽으로 가림막을 걷어 내요.',[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}]],
+['페이드아웃','Fade Out','요소가 서서히 투명해지며 사라져요.',[V,F]],
+['축소 퇴장','Zoom Out','중앙으로 작아지며 사라져요.',[N,zoom]],
+['슬라이드 퇴장','Slide Out','오른쪽으로 160px 밀리며 사라져요.',[N,T(X(160),0)]],
+['접어 닫기','Flip Out','세로축을 따라 90° 접히며 사라져요.',[N,T('rotateY(90deg)',0)]]])add(1,k,e,d,760,tile,B(...f));
+const menu=el('panel','숲 이야기'+lines),box=(content)=>el('pic',content,'position:relative;background:white'),line=el('line','','background:#2e7d32');
+add(2,'드롭다운','Dropdown','메뉴가 위쪽에서 36px 내려오며 나타나요.',360,menu,B(down,N));
+add(2,'사이드 메뉴','Offcanvas','왼쪽에 숨겨진 메뉴 패널이 화면 안으로 들어와요.',430,box(el('panel','메뉴'+lines,'width:114px;height:100%;background:#d7ebc9')),[A('.panel',[T(X(-116)),N])],3,'드로어 사이드바');
+add(2,'아코디언','Accordion','제목 아래 숨겨진 내용의 높이가 0에서 54px로 늘어나요.',440,el('panel','자주 묻는 질문　⌄'+el('clip',lines,'display:grid;gap:6px;align-content:center')),[A('.clip',[{height:'0px'},{height:'54px'}])],4,'FAQ 펼치기');
+for(let [k,e,d,f] of [['탭 이동','Tab Indicator','선택한 탭 아래로 밑줄이 94px 미끄러져요.',[N,T(X(94))]],['밑줄 펼치기','Underline','메뉴 이름 아래 밑줄이 중앙에서 양옆으로 자라요.',[T('scaleX(0)'),N]]])add(2,k,e,d,420,el('','소개　　　　 소식'+el('line','','width:38px;background:#2e7d32;margin-top:7px;height:3px'),'white-space:pre;color:#23592d;font-weight:bold'),[A('.line',f)]);
+add(2,'순차 메뉴','Cascade Menu','메뉴 항목이 100ms 간격으로 왼쪽에서 들어와요.',420,el('panel',['홈','활동','소식'].map(s=>el('',s)).join('')),[1,2,3].map(i=>A('i i:nth-child('+i+')',[T(X(-45),0),N],100*(i-1))),1);
+add(2,'하단 시트','Bottom Sheet','모바일 하단 패널이 아래에서 올라와 멈춰요.',450,box(el('panel','공유하기'+lines,'margin-top:22px;width:100%;background:#dcf0d6')),[A('.panel',[T(Y(90)),N])],3,'바텀시트');
+const seq=(n,f,g=100)=>Array.from({length:n},(_,i)=>A(i,f,i*g));
+add(3,'점프 도트','Bouncing Dots','세 점이 120ms 간격으로 18px씩 튀어 올라요.',600,el('dot').repeat(3),seq(3,[N,T(Y(-18)),N],120));
+add(3,'웨이브 바','Wave Bars','다섯 막대가 90ms 차이로 높아졌다 낮아져요.',720,el('bar').repeat(5),seq(5,[T('scaleY(.35)'),N,T('scaleY(.35)')],90));
+add(3,'맥박','Pulse','원이 두 배로 커졌다가 원래 크기로 돌아와요.',900,el('dot','','width:32px;height:32px'),B(N,T(S(2),.35),N));
+add(3,'파동','Radar','두 개의 테두리가 420ms 간격으로 퍼지며 사라져요.',1150,el('dot absolute','','background:none;border:1px solid green').repeat(2)+el('dot'),seq(2,[N,T(S(5),0)],420));
+const track=el('track','<i></i>');
+add(3,'진행 막대','Progress Bar','진행률에 맞춰 왼쪽부터 막대가 채워져요.',1550,track,[A('.track i',[T('scaleX(0)'),N],0,'linear')],5,'프로그레스바 업로드');
+add(3,'무한 진행','Indeterminate','짧은 막대가 트랙을 왼쪽에서 오른쪽으로 통과해요.',1050,track,[A('.track i',[T('translateX(-40%) scaleX(.4)'),T('translateX(100%) scaleX(.4)')])]);
+add(3,'스켈레톤','Skeleton Shimmer','콘텐츠 자리 위로 반투명한 빛이 지나가요.',1300,el('panel',lines+el('absolute','','height:100%;width:50px;background:linear-gradient(90deg,transparent,#fff,transparent)'),'position:relative'),[A('.absolute',[T(X(-98)),T(X(98))],0,'linear')],12,'쉬머 뼈대');
+add(3,'타이핑 표시','Typing Dots','점 세 개가 160ms 간격으로 밝아졌다 흐려져요.',800,el('dot').repeat(3),seq(3,[{opacity:.2},V,{opacity:.2}],160));
+add(3,'사각형 회전','Square Flip','사각형이 X축과 Y축으로 차례로 반 바퀴씩 돌아요.',1200,tile,B(N,T('rotateX(180deg)'),T('rotateX(180deg) rotateY(180deg)')),12);
+const strip=el('clip',el('',art()+art(1)+art(2),'display:flex;width:438px;height:90px'),'width:146px;border-radius:10px');
+add(4,'가로 스크롤','Horizontal Scroll','세로 스크롤에 맞춰 풍경 세 장이 왼쪽으로 흘러가요.',1900,strip,[A('.clip i',[N,T(X(-292))],0,'linear')]);
+add(4,'패럴랙스','Parallax','먼 산은 12px, 가까운 언덕은 48px 위로 이동해요.',1600,box(art()),[A('svg path:first-of-type',[T(Y(12)),N]),A('svg path:last-of-type',[T(Y(40)),T(Y(-8))])],6,'시차');
+add(4,'스크롤 확대','Scroll Zoom','스크롤 진행도에 따라 사진이 1.6배로 확대돼요.',1550,pic,[A('svg',[N,T(S(1.6))],0,'linear')]);
+add(4,'읽기 진행률','Reading Progress','페이지를 읽은 만큼 상단의 가는 선이 길어져요.',1600,el('panel',track+lines,'width:154px'),[A('.track i',[T('scaleX(0)'),N],0,'linear')]);
+add(4,'고정 제목','Sticky Header','제목은 상단에 머물고 본문만 위로 지나가요.',1400,el('panel','REPORT'+el('clip',el('',lines.repeat(3),'display:grid;gap:7px'),'height:45px')),[A('.clip>i',[N,T(Y(-65))])],6,'핀 고정');
+add(4,'섹션 공개','Scroll Reveal','영역이 화면에 들어오면 아래에서 올라오며 나타나요.',700,pic,B(up,N),6,'리빌');
+add(4,'원형 공개','Circle Reveal','스크롤을 내리면 중앙의 원이 커지며 전체 사진이 보여요.',1120,pic,B({clipPath:'circle(0%)'},{clipPath:'circle(75%)'}));
+for(let [k,e,d,f] of [
+['살짝 확대','Grow','버튼이 중심에서 1.13배 커져요.',[N,T(S(1.13))]],
+['들어 올리기','Lift','버튼이 8px 떠오르며 그림자가 짙어져요.',[N,{transform:Y(-8),boxShadow:'0 14px 20px #22552355'}]],
+['눌림','Press','버튼을 누르면 90%로 작아졌다 복원돼요.',[N,T(S(.9)),N]],
+['탄성 버튼','Rubber Band','가로와 세로가 번갈아 늘어나며 복원돼요.',[N,T('scale(1.2,.72)'),T('scale(.9,1.16)'),N]],
+['기울이기','Tilt','버튼이 시계 반대 방향으로 8° 기울어요.',[N,T('rotate(-8deg)')]],
+['색상 전환','Color Shift','짙은 녹색 배경이 청록색으로 바뀌어요.',[{backgroundColor:'#2e7d32'},{backgroundColor:'#00796b'}]],
+['자석 버튼','Magnetic','포인터가 움직이는 방향으로 최대 20px 따라갔다 돌아와요.',[N,T('translate(20px,-10px)'),T('translate(-16px,8px)'),N]]])add(5,k,e,d,k==='자석 버튼'?1200:490,cta,B(...f));
+add(5,'빛 반사','Shine','비스듬한 한 줄기 빛이 버튼을 가로질러요.',680,el('cta','시작하기'+el('absolute','','height:80px;width:20px;background:#ffffff77')),[A('.absolute',[T(X(-85)+' skewX(-25deg)'),T(X(85)+' skewX(-25deg)')])]);
+add(5,'화살표 이동','Arrow Nudge','글자는 유지하고 화살표만 오른쪽으로 9px 이동해요.',340,el('cta','자세히'+el('','→'),'display:flex;justify-content:center;gap:6px'),[A('.cta i',[N,T(X(9))])]);
+add(6,'카드 뒤집기','Card Flip','카드를 반 바퀴 돌려 뒷면 정보를 표시해요.',820,el('pic',art(),'backface-visibility:hidden')+el('panel absolute','숲 이야기'+lines,'backface-visibility:hidden'),[A(0,[N,T('rotateY(180deg)')]),A(1,[T('rotateY(-180deg)'),N])],12,'플립');
+add(6,'켄 번스','Ken Burns','이미지가 천천히 확대되면서 왼쪽으로 이동해요.',2500,pic,[A('svg',[N,T('translateX(-12px) scale(1.35)')],0,'linear')],12);
+add(6,'크로스페이드','Crossfade','앞 사진이 흐려지는 동안 다음 사진이 선명해져요.',1050,pic+el('pic absolute',art(1)),[A(0,[V,F]),A(1,[F,V])]);
+add(6,'슬라이드 갤러리','Carousel Slide','다음 사진이 오른쪽에서 들어오며 기존 사진을 밀어내요.',650,strip,[A('.clip i',[N,T(X(-146))])],8,'캐러셀 슬라이더');
+add(6,'커버플로','Coverflow','가운데 카드를 강조하고 양쪽 카드는 뒤로 기울여요.',780,many(3,i=>el('slab',art(i),'z-index:'+(i===1?2:1))),[-1,0,1].map((j,i)=>A(i,[T(X(j*25)),T(X(j*65)+' rotateY('+(-j*53)+'deg) scale('+(j?.73:1)+')')])));
+add(6,'사진 설명','Caption Reveal','사진 하단에서 설명이 올라와요.',500,box(art()+el('absolute','초록빛 언덕','bottom:0;width:100%;background:#133c29cc;color:white;padding:7px;font-size:12px')),[A('.absolute',[T(Y(36)),N])],7);
+add(6,'3D 틸트','3D Tilt','포인터 방향에 따라 사진이 두 축으로 기울어요.',1100,pic,B(N,T('rotateX(20deg) rotateY(-25deg)'),T('rotateX(-10deg) rotateY(20deg)'),N),7);
+add(6,'스와이프 덱','Swipe Deck','가장 위 카드가 오른쪽으로 회전하며 날아가요.',690,el('pic',art(1))+el('pic absolute',art()),[A(1,[N,T('translateX(170px) rotate(28deg)',0)])],8);
+const letters=el('word',many(5,i=>el('','Green'[i])),'display:flex'),chars=(f,g)=>Array.from({length:5},(_,i)=>A('.word i:nth-child('+(i+1)+')',f,i*g));
+add(7,'타자기','Typewriter','글자가 150ms마다 한 자씩 나타나요.',150,letters,chars([F,V],150).map(a=>({...a,easing:'steps(1,end)'})),9,'타이핑');
+add(7,'글자 웨이브','Text Wave','글자가 85ms 간격으로 15px씩 뛰어올라요.',500,letters,chars([N,T(Y(-15)),N],85));
+add(7,'글자 회전','Letter Spin','글자가 95ms 간격으로 90° 회전하며 등장해요.',570,letters,chars([T('rotate(-90deg)',0),N],95));
+add(7,'자간 축소','Tracking In','넓게 벌어진 글자가 점차 모이며 선명해져요.',900,word,B({letterSpacing:'16px',opacity:0},{letterSpacing:'-1px',opacity:1}));
+add(7,'줄 마스크','Line Reveal','문장이 아래쪽 경계 뒤에서 올라와요.',680,el('clip',word),[A('.word',[T(Y(40)),N])]);
+add(7,'형광펜','Highlight','글자 뒤에 연두색 강조선이 왼쪽부터 그어져요.',760,word+el('absolute','','width:90px;height:13px;bottom:2px;z-index:-1;background:#bbdf66;transform-origin:left'),[A(1,[T('scaleX(0)'),N])],12);
+add(7,'흐르는 글자','Marquee','같은 문구가 끊김 없이 왼쪽으로 흘러가요.',2400,el('clip',el('word','Green　 Green　 Green　 Green　 ','width:max-content;letter-spacing:0'),'width:190px'),[A('.word',[N,T('translateX(-50%)')],0,'linear')],12,'전광판');
+const pages=pic+el('pic absolute',art(2));
+for(let [k,e,d,f] of [
+['밀어 덮기','Slide Over','다음 화면이 오른쪽에서 들어와 기존 화면을 덮어요.',[T('translateX(100%)'),N]],
+['커튼 열기','Curtain','중앙에서 양옆으로 새 화면이 열려요.',[{clipPath:'inset(0 50%)'},{clipPath:'inset(0 0%)'}]],
+['대각선 전환','Diagonal Wipe','왼쪽 위에서 오른쪽 아래로 새 장면이 펼쳐져요.',[{clipPath:'polygon(0 0,0 0,0 0)'},{clipPath:'polygon(0 0,200% 0,0 200%)'}]],
+['원형 전환','Iris','오른쪽 아래에서 원이 커지며 화면을 채워요.',[{clipPath:'circle(0% at 100% 100%)'},{clipPath:'circle(150% at 100% 100%)'}]],
+['확대 전환','Zoom Through','다음 화면이 2배 크기에서 축소되며 또렷해져요.',[T(S(2),0),N]],
+['책장 넘기기','Page Turn','다음 화면이 왼쪽 모서리를 축으로 돌아와요.',[T('rotateY(90deg)'),N]]])add(8,k,e,d,830,el('pic',art()+el('absolute',art(2),'inset:0;transform-origin:'+(k==='책장 넘기기'?'left':'center')),'position:relative'),[A('.absolute',f)],10,'페이지 전환');
+const field=el('panel','이메일'+line,'height:51px');
+add(9,'오류 흔들림','Shake','잘못 입력한 필드가 좌우로 두 번 흔들려요.',420,field,B(N,T(X(-9)),T(X(9)),T(X(-6)),T(X(6)),N),0,'에러');
+add(9,'플로팅 라벨','Floating Label','입력란의 안내 글자가 작아지며 위로 이동해요.',400,el('panel',el('','이메일')+line,'height:64px'),[A('.panel i:first-child',[T(Y(12)+' scale(1.2)'),T('translate(-26px,-2px) scale(.9)')])]);
+add(9,'토글 스위치','Toggle','배경색이 녹색으로 바뀌면서 손잡이가 오른쪽으로 이동해요.',380,el('cta',el('dot','','width:33px;height:33px;background:white'),'width:82px'),[A(0,[{backgroundColor:'#a9b9a9'},{backgroundColor:'#2e7d32'}]),A('.dot',[T(X(-19)),T(X(19))])]);
+add(9,'체크 그리기','Check Draw','체크 표시가 짧은 선부터 차례로 그려져요.',600,el('tile','<svg width="48" height="48"><path d="M6 24l13 13 23-28" stroke="white" fill="none" stroke-width="5" stroke-dasharray="60"/></svg>'),[A('path',[{strokeDashoffset:60},{strokeDashoffset:0}])],12,'체크박스');
+add(9,'검색창 확장','Expand Search','검색 아이콘이 있는 입력칸이 44px에서 180px로 넓어져요.',460,el('cta',icon(17),'justify-items:start;padding-left:13px'),B({width:'44px'},{width:'180px'}));
+add(10,'토스트 알림','Toast','하단에서 메시지가 올라와 잠시 머물다 사라져요.',2300,el('cta','✓ 저장했어요'),B(up,{...N,offset:.18},{...N,offset:.82},up),4,'스낵바');
+add(10,'모달 팝업','Modal Pop','대화 상자가 커지면서 배경이 어두워져요.',420,el('absolute','','width:200px;height:120px;background:#19392155;border-radius:10px')+el('panel','저장할까요?'+line),[A(0,[F,V]),A(1,[T(S(.76),0),N])],4,'다이얼로그');
+add(10,'배지 팝','Badge Pop','새 알림 숫자가 튀어나와 버튼 모서리에 안착해요.',540,tile+el('dot absolute','3','top:-5px;right:-5px;width:24px;height:24px;color:white;line-height:24px'),[A(1,[zoom,T(S(1.4)),N])],0);
+add(10,'도움말','Tooltip','아이콘 위로 짧은 설명이 떠올라요.',320,el('',icon(18,32))+el('cta absolute','도움말','top:-42px;height:33px;width:84px'),[A(1,[T(Y(9),0),N])]);
+add(10,'알림 흔들기','Bell Swing','알림 아이콘이 위쪽을 축으로 좌우로 흔들려요.',760,el('',icon(10,60),'transform-origin:top;color:#2e7d32'),B(...[0,-22,20,-14,10,0].map(v=>T('rotate('+v+'deg)'))),0);
+add(11,'막대 성장','Bar Growth','다섯 막대가 100ms 간격으로 아래에서 자라요.',760,many(5,i=>el('bar','','height:'+ [32,55,40,68,84][i]+'px;align-self:end;transform-origin:bottom;background:'+(i%2?'#7cb342':'#2e7d32'))),seq(5,[T('scaleY(0)'),N]));
+add(11,'선 그래프','Line Draw','추세선이 왼쪽부터 데이터 순서대로 그려져요.',1320,'<svg width="164" height="80"><path d="M4 72L42 32 76 52 110 20 128 30 160 5" stroke="#2e7d32" stroke-width="5" fill="none" stroke-dasharray="212"/></svg>',[A('path',[{strokeDashoffset:212},{strokeDashoffset:0}],0,'linear')]);
+add(11,'도넛 차트','Donut','12시 방향부터 원 둘레의 75%를 채워요.',1150,'<svg width="94" height="94"><circle cx="47" cy="47" r="37" stroke="#daeaca" stroke-width="12" fill="none"/><circle cx="47" cy="47" r="37" stroke="#2e7d32" stroke-width="12" fill="none" stroke-dasharray="232.48" transform="rotate(-90 47 47)"/></svg>',[A('circle:last-child',[{strokeDashoffset:232.48},{strokeDashoffset:58.12}])]);
+add(11,'숫자 카운트업','Count Up','수치가 0에서 100까지 일정하게 증가해요.',1800,el('clip',el('word',many(101,i=>el('',i+'%')),'line-height:40px;text-align:center'),'height:40px'),[A('.word',[N,T(Y(-4000))],0,'steps(100,end)')],12,'카운터');
+refs.push(['Motion · Layout 애니메이션','https://motion.dev/docs/react-layout-animations'],['Motion · Spring','https://motion.dev/docs/spring'],['MDN · 모션 경로','https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-path'],['MDN · Scroll Snap','https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap']);
+add(1,'롤인','Roll In','왼쪽에서 120° 구르며 제자리에 들어와요.',820,tile,B(T('translateX(-125px) rotate(-120deg)',0),N),0);
+add(1,'기울여 등장','Light Speed In','오른쪽에서 기울어진 채 빠르게 들어온 뒤 바로 서요.',690,tile,B(T('translateX(130px) skewX(-30deg)',0),T('skewX(14deg)'),T('skewX(-6deg)'),N),0);
+add(1,'경첩 퇴장','Hinge','왼쪽 위에 매달려 흔들리다가 아래로 떨어져요.',1550,el('tile',leaf,'transform-origin:top left'),B(N,T('rotate(70deg)'),T('rotate(35deg)'),T('rotate(63deg)'),T('translateY(150px) rotate(60deg)',0)),0);
+add(5,'스프링 복귀','Spring','오른쪽으로 당긴 버튼이 놓는 순간 좌우로 작게 진동하며 돌아와요.',1100,cta,[A(0,[0,38,-16,7,-3,1,0].map(v=>T(X(v))),0,'ease-in-out')],15,'탄성 드래그');
+add(5,'심장박동','Heart Beat','버튼이 두 번 연달아 커졌다가 원래 크기로 돌아와요.',950,cta,B(N,T(S(1.16)),N,T(S(1.12)),N),0);
+add(10,'좌우 흔들기','Wobble','알림이 좌우로 이동하며 기울어지고 점차 멈춰요.',1050,el('cta','새 소식'),B(...[0,-24,18,-12,6,0].map(v=>T(X(v)+' rotate('+v/2+'deg)'))),0);
+add(10,'강조 회전','Tada','배지가 살짝 작아졌다 커지면서 좌우로 빠르게 회전해요.',900,tile,B(N,T('scale(.88) rotate(-6deg)'),T('scale(1.15) rotate(8deg)'),T('scale(1.15) rotate(-8deg)'),T('scale(1.15) rotate(8deg)'),N),0);
+add(6,'목록 재배치','FLIP Layout','목록 순서가 바뀌면 각 카드의 이전 위치와 새 위치의 차이만큼 역이동한 뒤 제자리로 부드럽게 이동해요.',850,many(3,i=>el('panel',String.fromCharCode(65+i),'width:48px;height:60px;font-size:22px;background:'+['#bcdc85','#fff','#c8ead6'][i])),[A(0,[T(X(112)),N]),A(1,[T(X(-56)),N]),A(2,[T(X(-56)),N])],14,'플립 정렬 리스트');
+add(8,'공유 요소 전환','Shared Element','목록의 썸네일이 상세 화면의 큰 이미지 위치로 이동하며 확대돼요.',900,pic,B(T('translate(-52px,24px) scale(.33)'),N),14,'히어로 전환');
+add(4,'스크롤 스냅','Scroll Snap','사진을 일부 넘겨도 가장 가까운 사진의 시작점에 맞춰 멈춰요.',1400,strip,[A('.clip i',[N,{...T(X(-94)),offset:.64},T(X(-146))])],17,'스냅 캐러셀');
+add(3,'궤도 회전','Orbit','중앙 점 주위로 작은 점이 원을 그리며 회전해요.',1320,el('dot')+el('absolute',el('dot','','background:#7cb342;margin-left:36px'),'width:84px;height:84px;border:1px dashed #60984b;border-radius:50%'),[A(1,[N,T('rotate(360deg)')],0,'linear')],12);
+const curve='M 8 68 C 44 -32 110 122 165 14';
+add(3,'곡선 경로 이동','Motion Path','원이 점선으로 그린 베지어 곡선을 처음부터 끝까지 따라가요.',1650,el('','<svg width="176" height="84"><path d="'+curve+'" fill="none" stroke="#7cb342" stroke-width="2" stroke-dasharray="4 4"/></svg>'+el('dot absolute','','top:0;left:0;offset-path:path(\''+curve+'\')'),'position:relative'),[A('.dot',[{offsetDistance:'0%'},{offsetDistance:'100%'}],0,'linear')],16,'SVG 패스');
+add(6,'전후 비교','Before After','세로 구분선을 오른쪽으로 끌면 아래 사진 위로 다른 사진이 드러나요.',1400,box(art()+el('absolute',art(1),'inset:0')+el('absolute','','height:100%;top:0;left:0;width:3px;background:white')),[A('.absolute',[{clipPath:'inset(0 90% 0 0)'},{clipPath:'inset(0 10% 0 0)'}]),A('.absolute:last-child',[T(X(14)),T(X(131))])],12,'비포 애프터 이미지 슬라이더');
+add(7,'단어 교체','Word Rotation','한 줄 높이 안에서 단어가 위로 밀려나며 다음 단어로 바뀌어요.',1800,el('clip',el('word',el('','Green')+el('','Forest')+el('','Leaf'),'line-height:40px;text-align:center'),'height:40px'),[A('.word',[N,{...N,offset:.2},{...T(Y(-40)),offset:.4},{...T(Y(-40)),offset:.72},T(Y(-80))])],9,'롤링 텍스트');
+let cat=0,only=false,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,marks=new Set(),timer,current;
+try{marks=new Set(JSON.parse(localStorage.leafPins||'[]').filter(i=>D[i]))}catch{}
+const colors=['#edf6e9','#f4f8e7','#e6f4ee','#edf6ef','#f4f7e8','#edf6e9'];
+function play(scene,d,loop=false,progress=null){
+ scene.getAnimations({subtree:true}).forEach(a=>a.cancel());
+ let end=Math.max(...d.tracks.map(t=>t.delay+(t.duration||d.ms))),exit=/퇴장|아웃|접어 닫기|Toast/.test(d.k+d.e),continuous=/Ring Spinner|Marquee|Orbit/.test(d.e);
+ for(const t of d.tracks){
+ let node=typeof t.target==='number'?scene.children[t.target]:scene.querySelector(t.target),len=t.duration||d.ms,period=end+(loop&&!continuous?(exit?510:1340):0);
+ let frames=t.frames.map((f,i)=>({...f,offset:(t.delay+(f.offset??i/(t.frames.length-1))*len)/period,easing:t.easing}));
+ if(frames[0].offset>0)frames.unshift({...frames[0],offset:0});
+ if(frames.at(-1).offset<1)frames.push({...frames.at(-1),offset:1});
+ let a=node.animate(frames,{duration:period,iterations:loop?Infinity:1,fill:'both'});a.playbackRate=+speed.value;
+ if(progress!==null){a.pause();a.currentTime=end*progress}
+ }
+}
+function still(scene,d){play(scene,d,false,/퇴장|아웃|접어 닫기/.test(d.k)?0:d.e==='Toast'?.5:1)}
+let obs=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(!target.isConnected)return;target.live=isIntersecting;let d=D[target.dataset.id];if(isIntersecting&&auto&&!modal.open)play(target,d,true);else still(target,d)}));
+function refresh(){for(let s of grid.querySelectorAll('.scene'))if(s.live){if(auto&&!modal.open)play(s,D[s.dataset.id],true);else still(s,D[s.dataset.id])}autoBtn.setAttribute('aria-pressed',auto)}
+autoBtn.onclick=()=>{auto=!auto;refresh()};speed.onchange=()=>document.getAnimations().forEach(a=>a.playbackRate=+speed.value);
+function badges(){saved.innerHTML=icon(12)+'보관함 <span>'+marks.size+'</span>';saved.setAttribute('aria-pressed',only);document.querySelectorAll('.pin').forEach(btn=>{let on=marks.has(+btn.dataset.pin);btn.setAttribute('aria-pressed',on);btn.title=on?'보관함에서 빼기':'보관함에 추가';btn.setAttribute('aria-label',btn.title)})}
+function toast(s){let t=$('#toast');(modal.open?modal:document.body).append(t);t.hidden=false;t.textContent=s;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2000)}
+function pin(i){marks.has(i)?marks.delete(i):marks.add(i);let persisted=true;try{localStorage.leafPins=JSON.stringify([...marks])}catch{persisted=false}if(only)render();badges();toast((marks.has(i)?'보관함에 추가했어요':'보관함에서 뺐어요')+(persisted?'':' · 이번 탭에서만 유지'))}
+const scene=d=>'<div class="scene" aria-hidden="true" data-id="'+d.id+'">'+d.html+'</div>',btn=(label,n,cl,act)=>'<button type="button" class="'+cl+'" title="'+label+'" aria-label="'+label+'" '+act+'>'+icon(n)+'</button>';
+function render(){
+obs.disconnect();let query=q.value.toLowerCase().replace(/[\s·-]/g,''),list=D.filter(d=>(!only||marks.has(d.id))&&[d.k,d.e,d.d,cats[d.c],d.alias].join(' ').toLowerCase().replace(/[\s·-]/g,'').includes(query));
+$('#cats').innerHTML=cats.map((s,i)=>'<button class="'+(cat===i?'active':'')+'" aria-pressed="'+(cat===i)+'" onclick="choose('+i+')">'+icon(i,19)+s+'<small>'+list.filter(d=>!i||i===d.c).length+'</small></button>').join('');
+list=list.filter(d=>!cat||d.c===cat);$('#title').innerHTML=(cat?cats[cat]:only?'보관함':query?'검색 결과':'전체 효과')+'<small>'+list.length+'</small>';
+grid.innerHTML=list.map(d=>{let i=d.id;return '<article><div class="stage" style="--bg:'+colors[i%6]+'"><button aria-label="'+d.k+' 크게 보기" onclick="detail('+i+')">'+scene(d)+'</button><span class="tag">'+cats[d.c]+'</span>'+btn('보관함',12,'pin','data-pin="'+i+'" onclick="pin('+i+')"')+btn('다시 재생',13,'redo','onclick="replay(this,'+i+')"')+'</div><div class="meta"><button class="caption" onclick="detail('+i+')"><b>'+d.k+'</b><span>'+d.e+'</span></button><p>'+d.d+'</p><div class="actions"><button class="copy" onclick="copyPrompt('+i+')">'+icon(14,16)+'프롬프트 복사</button>'+btn('상세 보기',15,'outline','onclick="detail('+i+')"')+'</div></div></article>'}).join('');
+grid.querySelectorAll('.scene').forEach(s=>{still(s,D[s.dataset.id]);obs.observe(s)});$('#empty').hidden=!!list.length;badges();autoBtn.setAttribute('aria-pressed',auto)
+}
+function replay(b,i){play(b.parentNode.querySelector('.scene'),D[i],auto)}
+function choose(n){let x=$('#cats').scrollLeft;cat=n;render();$('#cats').scrollLeft=x}
+q.oninput=()=>choose(0);document.onkeydown=e=>{if(e.key==='/'&&!modal.open&&document.activeElement!==q){e.preventDefault();q.focus()}};
+home.onclick=()=>{only=false;q.value='';choose(0);scrollTo(0,0)};saved.onclick=()=>{only=!only;q.value='';choose(0)};
+const triggers=['','요소가 화면에 처음 들어올 때 한 번','메뉴 버튼을 누르거나 탐색 항목을 선택할 때','비동기 작업이 진행되는 동안','해당 섹션의 스크롤 진행률 0~100%에 연동해 역방향도 지원하며','마우스 호버와 키보드 포커스에 반응하고 터치에서는 탭으로','카드를 탭하거나 키보드로 선택할 때','텍스트가 화면에 들어올 때 한 번','페이지 이동이 시작될 때','사용자가 입력 컨트롤을 조작할 때','해당 상태가 발생할 때','데이터를 불러온 뒤 차트가 화면에 보일 때'];
+const extra=['','퇴장이 끝나면 숨긴 요소에 포커스가 남지 않게 해줘.','메뉴의 열림 상태를 보조 기술에 알리고 키보드로 닫을 수 있게 해줘.','진행 수치를 알면 실제 값에 연결하고, 알 수 없으면 반복해줘. 완료 시 중지하고 로딩 상태를 읽어줘.','스크롤을 가로채지 말고 작은 화면에서도 내용이 잘리지 않게 해줘.','포인터가 벗어나거나 포커스가 해제되면 원래 상태로 복귀해줘.','이미지 비율을 유지하고 대체 텍스트를 제공해줘.','화면 낭독기가 문장을 통째로 읽도록 하고 한글 음절이 깨지지 않게 해줘.','전환이 끝나면 새 화면 제목으로 포커스를 옮겨줘.','레이블을 유지하고 변경 상태를 글자로도 전달해줘.','중요한 알림은 스크린 리더에 전달하고 사용자가 직접 닫을 수 있게 해줘.','실제 데이터와 연결하고 최종 숫자를 텍스트로도 보여줘.'];
+function promptFor(d){
+let trigger=({'Before After':'구분선을 마우스나 손가락으로 드래그하거나 방향키로 조절할 때','FLIP Layout':'정렬을 바꿀 때 First, Last, Invert, Play 순서로 위치를 측정하고 transform으로','Spring':'버튼을 드래그한 후 놓을 때 감쇠 스프링으로','Scroll Snap':'가로로 넘길 때 CSS scroll-snap-type: x mandatory와 scroll-snap-align: start로','Motion Path':'로딩 중 CSS offset-path와 offset-distance를 사용해 반복해서','Shared Element':'같은 이미지에 view-transition-name을 부여하고 상세 페이지로 이동할 때',Ripple:'버튼을 누를 때',Press:'버튼을 누를 때',Shake:'검증에 실패할 때','Floating Label':'포커스가 들어오거나 값이 있을 때','Caption Reveal':'호버, 포커스 또는 탭할 때','3D Tilt':'포인터를 움직일 때',Tooltip:'호버 또는 키보드 포커스를 받았을 때',Marquee:'문구가 보이는 동안 반복해서', 'Card Flip':'카드를 누를 때마다 앞뒤로','Swipe Deck':'카드를 오른쪽으로 스와이프하거나 다음 버튼을 누를 때','Carousel Slide':'다음 버튼을 누르거나 스와이프할 때'})[d.e]||triggers[d.c];
+let exit=/퇴장|아웃|접어 닫기/.test(d.k);if(exit)trigger='닫기 또는 제거 요청 직후, DOM에서 요소를 제거하기 전에';if(d.e==='Scroll Reveal')trigger='화면에 처음 들어올 때 IntersectionObserver를 사용해';let time=d.e==='Scroll Snap'?'브라우저 기본 스냅을 우선하고 시연 시 1400ms':d.c===4&&d.e!=='Scroll Reveal'?'스크롤 진행률을 기준으로 하고 독립 시연 시 요소당 '+d.ms+'ms': '요소당 '+d.ms+'ms';
+return '반응형 웹의 '+cats[d.c]+' 영역에 '+d.k+'('+d.e+') 효과를 구현해줘. '+trigger+' 실행해줘.\n동작은 다음과 같아. '+d.d+' '+(d.e==='Stacking Cards'?'카드 3장을 sticky로 고정해 뒤쪽 카드 크기를 82%, 91%로 줄이고 위쪽을 10px씩 노출해줘. ':'')+'시간은 '+time+'로 설정하고 '+d.tracks[0].easing+' 타이밍을 적용해줘. '+(d.c===1&&!exit?'등장이 끝나면 콘텐츠를 원래 위치에 유지해줘.':extra[d.c])+'\n기존 사이트의 색상과 레이아웃을 유지하고 새 디자인이면 #2E7D32, #7CB342, #FFFFFF를 사용해줘. 모바일과 데스크톱에서 확인하고 prefers-reduced-motion 환경에서는 움직임 없이 동일한 기능을 제공해줘. HTML, CSS, JavaScript로 실행 가능한 코드와 적용 위치를 알려줘.'}
+function openDialog(title,body){if($('#toast'))document.body.append($('#toast'));modal.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('닫기',16,'outline','onclick="modal.close()"')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0;refresh()}
+modal.onclose=()=>{if($('#toast'))document.body.append($('#toast'));current=null;refresh()};
+modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
+const link=i=>'<a target="_blank" rel="noopener noreferrer" href="'+refs[i][1]+'">'+refs[i][0]+' ↗</a>';
+function detail(i){current=i;let d=D[i];openDialog(d.k+' <small>'+d.e+'</small>','<div class="stage">'+scene(d)+'</div><div class="row"><button class="outline" id="again">'+icon(13)+'재생</button><input id="seek" style="min-width:0;flex:1;accent-color:#2e7d32" type="range" min="0" max="100" value="0" aria-label="미리보기 진행률"><output>0%</output></div><p>'+d.d+'<br>'+cats[d.c]+' · 요소당 '+d.ms+'ms · '+link(d.ref)+'</p><b>AI 구현 프롬프트</b> <small>필요하면 아래 글을 직접 선택해 복사하세요.</small><textarea aria-label="프롬프트 수정"></textarea><div class="actions"><button class="copy" onclick="copyPrompt('+i+')">'+icon(14)+'프롬프트 복사</button>'+btn('보관함',12,'pin','data-pin="'+i+'" style="position:static" onclick="pin('+i+')"')+'</div>');
+badges();$('textarea').value=promptFor(d);let s=modal.querySelector('.scene'),range=$('#seek'),out=$('output'),frame;
+range.oninput=()=>{cancelAnimationFrame(frame);play(s,d,false,range.value/100);out.value=range.value+'%'};
+$('#again').onclick=()=>{cancelAnimationFrame(frame);play(s,d);let a=s.getAnimations({subtree:true})[0];function tick(){if(!s.isConnected||!modal.open)return;range.value=Math.round(100*(a.effect.getComputedTiming().progress||0));out.value=range.value+'%';if(a.playState==='running')frame=requestAnimationFrame(tick)}tick()};
+if(auto)$('#again').click();else{range.value=/퇴장|아웃|접어 닫기/.test(d.k)?0:d.e==='Toast'?50:100;range.oninput()}}
+async function copyPrompt(i){let t=modal.open?$('textarea'):null,content=t?t.value:promptFor(D[i]);try{await navigator.clipboard.writeText(content)}catch{let tmp=t||document.createElement('textarea');if(!t){tmp.value=content;tmp.style='position:fixed;top:0;left:-999px';document.body.append(tmp)}tmp.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(!t)tmp.remove();if(!ok){if(!t)detail(i);$('textarea').select();toast('선택한 문구를 직접 복사하세요');return}}toast('프롬프트를 복사했어요')}
+$('#guide').onclick=()=>openDialog('이용 가이드','<p>11가지 상황에서 자주 쓰는 '+D.length+'개 효과를 모았어요. 한글·영문 이름이나 키워드로 검색해 보세요. / 키로 검색창에 바로 갈 수 있어요.</p><h3>효과 비교하기</h3><p>카드의 둥근 화살표로 다시 재생하고, 미리보기를 누르면 진행률을 직접 조절할 수 있어요. 스크롤·터치·호버는 시간에 따른 동작으로 시연해요. 재생 속도는 시연에만 적용돼요.</p><h3>프롬프트 활용하기</h3><p>상세 화면에서 문구를 수정한 뒤 복사해 AI 코딩 도구에 붙여 넣으세요. 수정한 문구는 창을 닫으면 초기화돼요. 북마크는 현재 브라우저에 저장돼요.</p><h3>분류와 참고 자료</h3><p>공식 문서와 공개 예제에서 확인한 동작을 용도별로 묶었어요. 명칭·시간·거리·색상은 이 도감의 예시이며 변형과 조합까지 포함한 전수 목록은 아니에요. 상세 화면의 링크는 관련 기법과 UI 패턴 자료예요.</p>'+refs.map((_,i)=>link(i)).join(' '));
+render()
+</script>
+</body>
+</html>
