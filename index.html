@@ -96,7 +96,7 @@ svg { display: block; width: 19px; height: 19px; }
 .keys-button svg { width: 16px; height: 16px; }
 
 .intro { padding: 33px 0 27px; }
-.intro h1 { color: #28243b; font-size: clamp(35px, 4.3vw, 66px); line-height: 1.07; letter-spacing: -.075em; font-weight: 850; word-break: keep-all; }
+.intro h1 { color: #28243b; font-size: calc(clamp(35px, 4.3vw, 66px) / 3); line-height: 1.07; letter-spacing: -.075em; font-weight: 850; word-break: keep-all; }
 .intro em { font-style: normal; color: #6340a7; background: linear-gradient(97deg, #7542a3, #5240a5 64%, #345d9e); background-clip: text; -webkit-text-fill-color: transparent; }
 .intro p { margin-top: 11px; color: #4f4b67; font-size: 14px; line-height: 1.65; word-break: keep-all; }
 
@@ -305,7 +305,7 @@ kbd { display: inline-block; min-width: 22px; padding: 3px 5px; text-align: cent
   .topbar nav a { font-size: 12px; }
   .topbar nav a:first-child, .key-label { display: none; }
   .intro { padding: 23px 0 17px; }
-  .intro h1 { font-size: clamp(27px, 7vw, 43px); }
+  .intro h1 { font-size: calc(clamp(27px, 7vw, 43px) / 3); }
   .intro p { font-size: 12px; margin-top: 8px; }
   .studio-grid, .analysis-grid { grid-template-columns: minmax(0, 1fr); }
   .viewport { aspect-ratio: 1.60; }
